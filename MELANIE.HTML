@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <h2><U><B><MARQUE>welcome to visit you web site</MARQUE></B></U></h2>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+  } else {
+    document.getElementById("location").innerHTML = "GPS ntabwo ikora kuri browser yawe.";
+  }
+}
+
+function showPosition(position) {
+  let lat = position.coords.latitude;
+  let lon = position.coords.longitude;
+
+  document.getElementById("location").innerHTML =
+  "Latitude: " + lat + "<br>Longitude: " + lon;
+}
+</Script>
+<h2>Imodoka iri aha</h2>
+
+<iframe
+width="600"
+height="450"
+style="border:0"
+loading="lazy"
+allowfullscreen
+src="CAR">
+</iframe>
+
+<script>
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+let map = "https://maps.google.com/maps?q="+lat+","+lon+"&z=15&output=embed";
+
+document.querySelector("iframe").src = map;
+
+});
+
+</script>
+
+</body>
+</htmL>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:0;
+padding:0;
+}
+
+header{
+background:#111;
+color:rgb(192, 233, 9);
+padding:15px;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');
+background-size:cover;
+color:white;
+text-align:center;
+padding:120px 20px;
+}
+
+section{
+padding:40px;
+}
+
+.cars{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+border:1px solid #ddd;
+padding:15px;
+width:250px;
+}
+
+button{
+background:black;
+color:white;
+padding:10px 15px;
+border:none;
+cursor:pointer;
+}
+
+form{
+max-width:400px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<nav>
+<h2>My Car Service</h2>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#cars">Cars</a></li>
+<li><a href="#drivers">Drivers</a></li>
+<li><a href="#booking">Booking</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Professional Car With Driver Service</h1>
+<p>Safe and comfortable rides anytime</p>
+<button>Book Now</button>
+</section>
+
+<section id="cars">
+<h2>Our Cars</h2>
+<div class="cars">
+
+<div class="card">
+<h3>Toyota Corolla</h3>
+<p>Seats: 5</p>
+<p>Price: $30/day</p>
+<button>Book</button>
+</div>
+
+<div class="card">
+<h3>Toyota Prado</h3>
+<p>Seats: 7</p>
+<p>Price: $50/day</p>
+<button>Book</button>
+</div>
+
+</div>
+</section>
+
+
+
+<section id="booking">
+<h2>Book a Car</h2>
+
+<form>
+<input type="text" placeholder="Pickup Location" required>
+<input type="text" placeholder="Destination" required>
+<input type="date" required>
+<input type="time" required>
+
+<select>
+<option>Select Car</option>
+<option>Toyota Corolla</option>
+<option>BUS</option>
+</select>
+
+<input type="tel" placeholder="Phone Number">
+
+<button type="submit">Confirm Booking</button>
+</form>
+
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Phone: +250 XXX XXX XXX</p>
+<p>Email: info@mycarservice.com</p>
+<p>Location: Kigali, Rwanda</p>
+</section>
+
+<footer>
+<p>© 2026 My Car Service</p>
+</footer>
+
+</body>
+</html>
